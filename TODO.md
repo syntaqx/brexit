@@ -95,6 +95,7 @@ codebase.
 ### API / integration
 
 - **[should]** Outbound webhooks for customers. Customer registers `https://...` endpoint, we POST on `transaction.posted`, `approval.decided`, etc. No code today.
+- **[should]** Generated TypeScript SDK. `openapi/openapi.yaml` is generated from the Huma handlers and is the source of truth; an `sdk/` workspace that publishes `@syntaqx/brexit-sdk` to npm doesn't exist yet. The Makefile target was removed (see [Makefile](./Makefile)); bring it back when the workspace is added.
 - **[nice]** Customer-facing developer portal (`/developers`) with API docs, key management, request inspector.
 
 ### Receipts & expenses

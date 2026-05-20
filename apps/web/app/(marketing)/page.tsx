@@ -42,7 +42,7 @@ const CAPABILITIES = [
     tag: "money movement",
     name: "banking",
     blurb:
-      "ACH, wire, RTP shaped against the Increase API surface. Local rails settle instantly; the same code paths run unchanged against the Increase sandbox.",
+      "ACH and wire shaped against the Increase API surface. Local rails settle instantly; the same code paths run unchanged against the Increase sandbox. RTP is on the roadmap, not yet wired.",
     accent: "bg-emerald-50 dark:bg-emerald-950/30",
   },
   {
@@ -56,14 +56,14 @@ const CAPABILITIES = [
     tag: "spend platform",
     name: "bill pay",
     blurb:
-      "OCR intake (Mindee-shaped), approval chains, vendor records, scheduled payment via the banking rails. Mass-payout primitives live in the same store.",
+      "Upload-or-API intake (OCR via Mindee adapter), approval chains via the generic approvals engine, vendor records, scheduled payment via the banking rails. Email-to-bill ingestion and check/virtual-card rails are scaffolded but not yet wired.",
     accent: "bg-violet-50 dark:bg-violet-950/30",
   },
   {
     tag: "spend platform",
     name: "expense management",
     blurb:
-      "Receipt-to-transaction matching, in-house policy engine evaluated in the auth hot path, approval thresholds that fire real workflows.",
+      "Receipt submission with manual transaction linking, in-house policy engine evaluated in the auth hot path, approval thresholds that fire real workflows. Receipt-to-transaction auto-match and reimbursement payout are on the roadmap.",
     accent: "bg-rose-50 dark:bg-rose-950/30",
   },
   {
@@ -84,14 +84,14 @@ const CAPABILITIES = [
     tag: "in-house engines",
     name: "merchant enrichment",
     blurb:
-      "Exact → prefix → substring match against an in-house canonical merchant DB, operator-in-the-loop training surface in Sudo.",
+      "Exact -> prefix -> substring match against an in-house canonical merchant DB, operator endpoints for alias curation. A dedicated training UI in Sudo is on the roadmap; today operators curate via the API.",
     accent: "bg-lime-50 dark:bg-lime-950/30",
   },
   {
     tag: "in-house engines",
     name: "credit underwriting",
     blurb:
-      "Reads linked bank data and produces a tiered decision with reasoning. A/B/C/D/decline plus continuous monitoring.",
+      "Reads linked bank data and produces a tiered decision with reasoning. A/B/C/D/decline based on the section 12.4 formula with industry + stage multipliers. Continuous re-evaluation against fresh bank data is on the roadmap.",
     accent: "bg-fuchsia-50 dark:bg-fuchsia-950/30",
   },
 ];
@@ -158,6 +158,7 @@ export default function MarketingHome() {
       <CapabilityGrid />
       <NumbersRibbon />
       <ArchitectureBand />
+      <GapsBand />
       <GoLiveBand />
       <SignInBand />
       <DisclaimerBand />
@@ -192,6 +193,12 @@ function SiteHeader() {
             className="hidden text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50 sm:block"
           >
             architecture
+          </a>
+          <a
+            href="#gaps"
+            className="hidden text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50 sm:block"
+          >
+            gaps
           </a>
           <a
             href="#go-live"
@@ -466,6 +473,93 @@ function ArchitectureBand() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+function GapsBand() {
+  // Anti-marketing. The honest answer to "what's missing" lives on the
+  // marketing page itself so nobody has to dig through the repo to find
+  // out. If a capability ever ships, move the row out of here and into
+  // the relevant capability blurb.
+  const groups = [
+    {
+      heading: "claimed elsewhere, not built yet",
+      items: [
+        "Email-to-bill ingestion via Cloudflare Email Routing. Bills today come from upload or API.",
+        "Receipt-to-transaction auto-matching. OCR runs; the join back into expenses is manual.",
+        "Card controls beyond velocity caps. No MCC blocks, merchant allow/deny, time-of-day, or geo-fencing.",
+        "Budget enforcement in the auth hot path. Budgets are tracked and queryable; the policy engine doesn't consult them yet.",
+        "Disputes. No port, no UI, no workflow yet.",
+        "Continuous re-underwriting. A decision is produced once at onboarding; nothing re-evaluates against fresh bank data.",
+        "Outbound webhooks to customers. Inbound vendor webhooks verify and process; outbound delivery isn't wired.",
+        "Customer-facing audit export. The operator audit query is live; the customer-side surface isn't.",
+      ],
+    },
+    {
+      heading: "designed for, but currently single-implementation",
+      items: [
+        "Multi-currency. The schema carries currency fields; the ledger and FX path are USD-only today.",
+        "Workflows engine. River on Postgres is the only implementation; the Temporal adapter is a documented stub.",
+        "Identity (business + watchlist). Local deterministic adapters only; Middesk and ComplyAdvantage are planned, not contracted.",
+        "HRIS. Local roster generator only; Merge.dev and Finch slot in behind the same port.",
+        "Notifications. Email via Resend works; SMS is local-only, push isn't started, in-product inbox isn't built.",
+      ],
+    },
+    {
+      heading: "performance + measurement caveats",
+      items: [
+        "Sub-100ms p99 on the auth path is a design target, not a measured number. There are no benchmarks in the repo.",
+        "Vendor sandbox adapters compile and follow each vendor's API shape, but only the local tier is exercised end-to-end in CI.",
+      ],
+    },
+  ];
+  return (
+    <section
+      id="gaps"
+      className="border-b border-zinc-200 dark:border-zinc-900"
+    >
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+          what isn&apos;t built
+        </p>
+        <h2 className="mt-3 max-w-3xl text-balance text-3xl font-medium tracking-tight sm:text-4xl">
+          The honest gap list.
+        </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          The capability blurbs above describe the shape of the platform; this
+          band describes where the shape stops. If you&apos;re evaluating
+          architecture, this is the more useful section. Anything not listed
+          here is either built or honestly labeled in{" "}
+          <Link
+            href="/app/docs"
+            className="underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-950 dark:decoration-zinc-700 dark:hover:decoration-zinc-50"
+          >
+            the capability matrix
+          </Link>
+          .
+        </p>
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {groups.map((g) => (
+            <div
+              key={g.heading}
+              className="flex flex-col gap-4 rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                {g.heading}
+              </span>
+              <ul className="flex flex-col gap-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                {g.items.map((i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="mt-1.5 inline-block h-1 w-1 flex-none rounded-full bg-zinc-400 dark:bg-zinc-600" />
+                    <span>{i}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

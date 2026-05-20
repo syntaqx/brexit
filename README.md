@@ -14,15 +14,18 @@ architectural artifact: a working demonstration of how this kind of
 platform should be built, with a playground anyone can poke at.
 
 > **A note on the monorepo.** Everything ships in one repo for the sake
-> of the prototype: the Go backend, the two Next.js apps, the seeded
-> data, and the generated SDK. In a real build I would split these into
-> separate services with a real published SDK in the middle, and the
-> capability adapters would each get their own deployable surface so
-> they could scale independently. The local adapters here are real and
-> exercised end-to-end; the sandbox and production adapters are
-> scaffolded against the actual vendor SDKs but are neither tested nor
-> intended to be enabled from this repo. Architecturally they slot in
-> the moment a sponsor-bank-blessed environment exists. See the
+> of the prototype: the Go backend, the two Next.js apps, and the
+> seeded data. In a real build I would split these into separate
+> services with a published SDK in the middle (the OpenAPI spec at
+> [openapi/openapi.yaml](./openapi/openapi.yaml) is the source of
+> truth and an SDK can be generated from it; no SDK is published
+> today), and the capability adapters would each get their own
+> deployable surface so they could scale independently. The local
+> adapters here are real and exercised end-to-end; the sandbox and
+> production adapters are scaffolded against the actual vendor SDKs
+> but are neither tested nor intended to be enabled from this repo.
+> Architecturally they slot in the moment a sponsor-bank-blessed
+> environment exists. See the
 > [go-live section of the marketing page](https://brexit.dev/#go-live)
 > for the realistic path.
 
@@ -101,14 +104,13 @@ brexit/
 │   ├── web/                    brexit.dev + app.brexit.dev + /docs
 │   └── sudo/                   sudo.brexit.dev
 ├── scripts/seed/               idempotent demo-data fixture
-├── sdk/                        generated @syntaqx/brexit-sdk
-├── openapi/                    spec dumped from Huma handlers
+├── openapi/                    spec dumped from Huma handlers (source of truth; SDK generation is a roadmap item, not in the repo today)
 └── docs/                       running state + ADRs
 ```
 
-The repo deploys to three places: backend Go binaries to Fly.io (three
-apps sharing one Docker image), front-ends to Vercel (two projects),
-and the SDK to npm. Workflows currently use River on Postgres; the
+The repo deploys to two places: backend Go binaries to Fly.io (three
+apps sharing one Docker image) and front-ends to Vercel (two
+projects). Workflows currently use River on Postgres; the
 Temporal-backed adapter is a documented stub
 ([internal/adapters/workflows/temporal/doc.go](internal/adapters/workflows/temporal/doc.go))
 that gets re-introduced when a workflow materially justifies the
@@ -193,7 +195,7 @@ make run-webhooks       run cmd/webhooks
 make run-worker         run cmd/worker
 make build              build every binary into ./bin
 make test               go test -race -count=1
-make generate           regenerate openapi.yaml + the TypeScript SDK
+make generate           regenerate openapi.yaml from Huma handlers
 make migrate            apply pending migrations against the local DB
 make migrate-new NAME=  scaffold the next migration pair
 make fly-bootstrap      create the three Fly apps (one-time, idempotent)
@@ -263,6 +265,57 @@ out on the marketing page under
 a real fintech is years of regulatory, capital, and compliance work on
 top of the engineering. Brexit doesn't have any of that and isn't
 pursuing it. The engineering, however, is built like it might.
+
+## Honest gap list
+
+The capability matrix in
+[docs/capability-states.md](./docs/capability-states.md) is the
+authoritative LIVE / WIRED / STUB view per capability. Above that,
+there are claims about Brexit's *shape* that need their own caveats:
+
+- **The auth-path latency claim** (sub-100ms p99) is a design target,
+  not a measured number. There are no benchmarks or load tests in the
+  repo. The hot path is structured for it (single-writer per account,
+  in-process LRU L1, swappable L2, velocity in Postgres), but nobody
+  has run it under load.
+- **The vendor sandbox adapters compile and follow each vendor's API
+  shape**, but only the `local` tier is exercised end-to-end in CI.
+  Lithic / Increase / Plaid / Persona / Mindee / QuickBooks sandbox
+  adapters are wired far enough to be credible, not far enough to be
+  trusted unattended.
+- **The ledger is USD-only today.** Currency fields exist on the schema
+  and the money type carries ISO-4217, but the FX path and
+  multi-currency invariants haven't been written.
+- **Card controls beyond velocity caps are not implemented.** No MCC
+  blocks, no merchant allow/deny lists, no time-of-day or geo-fencing.
+  The policy engine is the substrate; the rules library on top of it
+  is small.
+- **Budgets are queryable but not enforced in the auth path.** The
+  budgets domain is built and surfaced over HTTP; the policy engine
+  has a hook to read budget state that nothing calls yet.
+- **Email-to-bill ingestion isn't wired** (Cloudflare Email Routing is
+  a TODO). Bills come from upload or API.
+- **Receipt-to-transaction auto-match isn't built.** OCR runs and
+  expenses link manually.
+- **Disputes is config-only** (a `disputes` capability key exists; no
+  port, no domain, no UI).
+- **Continuous re-underwriting isn't wired.** A decision is produced
+  once at onboarding; nothing re-evaluates against fresh bank data.
+- **Outbound webhooks to customers are not implemented.** Inbound
+  vendor webhooks verify and process; outbound delivery is a roadmap
+  item.
+- **Customer-facing audit export doesn't exist** (the operator-side
+  audit query is live).
+- **An SDK isn't published.** `openapi/openapi.yaml` is generated from
+  the Huma handlers and is the source of truth; the npm package
+  referenced in earlier drafts of this README does not exist yet.
+- **Operator-console UI gaps**: a per-customer adapter switcher, an
+  operators CRUD surface, a global audit log viewer, and an
+  applications-detail page are all backed by API but not by UI.
+
+If you find a claim in this repo (marketing page, README, capability
+matrix, an ADR, a docstring) that overpromises beyond this list,
+that's a bug. Open an issue or fix it inline.
 
 ## License
 

@@ -124,7 +124,9 @@ var CapabilityKeys = []string{
 	"bills_intake",
 	"bills_payment",
 	"aml",
-	"disputes",
+	// "disputes" intentionally removed: no port, no domain, no UI. See
+	// docs/capability-states.md "Not built / fabrications cleanup". Add
+	// it back here the same day a `internal/ports/disputes` lands.
 	"notifications_email",
 	"notifications_sms",
 	"notifications_push",

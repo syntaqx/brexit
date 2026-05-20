@@ -98,15 +98,15 @@ build: ## Build all Go binaries into ./bin.
 # -------- codegen --------
 
 .PHONY: generate
-generate: openapi sdk ## Regenerate OpenAPI + SDK.
+generate: openapi ## Regenerate OpenAPI spec from Huma handlers.
 
 .PHONY: openapi
 openapi: ## Regenerate openapi/openapi.yaml from huma handlers.
 	$(GO) run ./cmd/dump-openapi -output openapi/openapi.yaml
 
-.PHONY: sdk
-sdk: openapi ## Regenerate the TypeScript SDK from the OpenAPI spec.
-	cd sdk && $(PNPM) install --silent && $(PNPM) generate && $(PNPM) build
+# SDK generation (TypeScript client from openapi.yaml) is a roadmap
+# item. The `sdk/` workspace doesn't exist yet; once it does, wire it
+# back into `make generate`.
 
 .PHONY: sqlc
 sqlc: ## Regenerate sqlc query bindings.
