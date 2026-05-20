@@ -1,0 +1,43 @@
+# Binaries
+/bin/
+/out/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.prof
+*.pid
+*.log
+
+# Go
+vendor/
+
+# Env / secrets
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Local adapter scratch state
+/outbox/
+/local-storage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Node (for future apps/* and sdk/)
+node_modules/
+.next/
+.turbo/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage.out
+coverage.html

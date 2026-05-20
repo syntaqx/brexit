@@ -1,0 +1,96 @@
+name: deploy
+
+# Deploys all four Fly apps on every push to main.
+#
+# Two-stage pipeline:
+#   1. build: build the shared image ONCE, push to registry.fly.io tagged
+#      with the commit SHA. The image is identical for all four apps —
+#      they only differ in their fly.toml [processes] entrypoint.
+#   2. deploy: parallel matrix that pulls the prebuilt image by tag and
+#      rolls each app. No rebuild, no Depot dedup deadlock, no racing.
+#
+# brexit-api's fly.toml has `release_command = /usr/local/bin/migrate`,
+# so schema migrations apply once, atomically, before any new VM takes
+# traffic. If migrations fail the api deploy aborts and the previous
+# version keeps serving; the other three apps deploy independently.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only one deploy workflow at a time; newer commits queue behind older
+# ones rather than killing them mid-release_command.
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Canonical image lives under brexit-api's registry path. All four apps
+  # pull from this same tag — content is identical.
+  IMAGE: registry.fly.io/brexit-api:${{ github.sha }}
+
+jobs:
+  build:
+    name: build shared image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: flyctl build & push
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        # --build-only + --push builds the image via Depot and pushes
+        # to registry.fly.io without performing any rollout. --image-label
+        # pins the tag so the deploy jobs can reference it deterministically.
+        run: |
+          flyctl deploy . \
+            --config cmd/api/fly.toml \
+            --app brexit-api \
+            --dockerfile Dockerfile \
+            --build-only \
+            --push \
+            --remote-only \
+            --image-label "${{ github.sha }}" \
+            --build-arg VERSION="${GITHUB_REF_NAME}" \
+            --build-arg COMMIT="${GITHUB_SHA}"
+
+  deploy:
+    name: deploy ${{ matrix.app }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: brexit-api
+            config: cmd/api/fly.toml
+          - app: brexit-webhooks
+            config: cmd/webhooks/fly.toml
+          - app: brexit-worker
+            config: cmd/worker/fly.toml
+          # Re-add brexit-temporal-worker here when the Temporal adapter
+          # ships (see internal/adapters/workflows/temporal/doc.go).
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: flyctl deploy --image
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        # --image skips the build entirely; flyctl just rolls the app
+        # onto the prebuilt tag. brexit-api still runs its release_command
+        # (migrate) before flipping traffic.
+        run: |
+          flyctl deploy \
+            --config "${{ matrix.config }}" \
+            --app "${{ matrix.app }}" \
+            --image "${IMAGE}" \
+            --wait-timeout 600
+

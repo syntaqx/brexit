@@ -1,0 +1,43 @@
+# brexit-webhooks — vendor webhook receiver. Deployed multi-region so
+# Lithic/Plaid/Persona/Increase webhook RTT is minimized; Fly anycast
+# routes the inbound POST to the nearest VM. The webhook receiver only
+# reads/writes domain state through events and the ledger; it does NOT
+# own migrations (the API app does via release_command).
+
+app           = "brexit-webhooks"
+primary_region = "iad"
+
+[build]
+  dockerfile = "../../Dockerfile"
+
+[deploy]
+  strategy = "rolling"
+
+[processes]
+  app = "/usr/local/bin/webhooks"
+
+[env]
+  BREXIT_WEBHOOKS_ADDR = ":8081"
+  BREXIT_ENV           = "production"
+  PORT                 = "8081"
+  # Prototype default; same rationale as cmd/api/fly.toml.
+  BREXIT_DEFAULT_ADAPTER = "local"
+
+[http_service]
+  internal_port       = 8081
+  force_https         = true
+  auto_stop_machines  = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes           = ["app"]
+
+  [[http_service.checks]]
+    interval     = "15s"
+    timeout      = "5s"
+    grace_period = "10s"
+    method       = "GET"
+    path         = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
