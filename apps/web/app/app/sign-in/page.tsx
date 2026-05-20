@@ -84,6 +84,9 @@ const PERSONAS: Persona[] = [
 const SUDO_SIGNIN_URL =
   process.env.NEXT_PUBLIC_SUDO_SIGNIN_URL ?? "https://sudo.brexit.dev/sign-in";
 
+const MARKETING_URL =
+  process.env.NEXT_PUBLIC_MARKETING_URL ?? "https://brexit.dev";
+
 export default function SignInPage() {
   return (
     <Suspense fallback={null}>
@@ -134,7 +137,7 @@ function SignInForm() {
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-10 px-6 py-16 font-sans">
       <header className="flex items-center justify-between gap-4">
         <Link
-          href="/"
+          href={MARKETING_URL}
           className="font-mono text-xs text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-50"
         >
           ← brexit.dev
