@@ -24,9 +24,9 @@ type Config struct {
 
 	// WebhooksURL is the base URL the API and adapters use to POST
 	// simulated vendor webhooks into the cmd/webhooks process. Defaults
-	// to "http://127.0.0.1" + HooksAddr for local dev, and to
-	// "https://webhooks.brexit.dev" when BREXIT_ENV=production so deployed
-	// instances work without explicit configuration.
+	// to "https://webhooks.brexit.dev" so deployed instances work without
+	// any explicit configuration. Local dev sets BREXIT_WEBHOOKS_URL=
+	// http://127.0.0.1:8081 in .env (see .env.example).
 	WebhooksURL string
 
 	DatabaseURL string
@@ -199,19 +199,11 @@ func Load() (*Config, error) {
 		return nil, errors.New("config: refusing to start in production without BREXIT_CONFIRM_PRODUCTION=yes-i-mean-it")
 	}
 	if cfg.WebhooksURL == "" {
-		// Production defaults to the hosted webhook receiver so deployed
-		// instances work without explicit BREXIT_WEBHOOKS_URL config.
-		// Local dev falls back to the in-process webhooks port (the api
-		// and webhooks binaries run side-by-side under `make run`).
-		if cfg.Env == "production" {
-			cfg.WebhooksURL = "https://webhooks.brexit.dev"
-		} else {
-			addr := cfg.HooksAddr
-			if strings.HasPrefix(addr, ":") {
-				addr = "127.0.0.1" + addr
-			}
-			cfg.WebhooksURL = "http://" + addr
-		}
+		// Default to the hosted webhook receiver so deployed instances
+		// work without any explicit configuration. Local dev overrides
+		// via BREXIT_WEBHOOKS_URL in .env (see .env.example) to point
+		// at the in-process webhooks port (127.0.0.1:8081).
+		cfg.WebhooksURL = "https://webhooks.brexit.dev"
 	}
 	return cfg, nil
 }
