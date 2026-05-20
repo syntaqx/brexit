@@ -190,8 +190,8 @@ fly-deploy-all: fly-deploy-api fly-deploy-webhooks fly-deploy-worker ## Deploy e
 
 .PHONY: fly-migrate
 fly-migrate: ## Manually run pending migrations against the brexit-api Fly app.
-	flyctl ssh console --app brexit-api -C /usr/local/bin/migrate
+	MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' flyctl ssh console --app brexit-api -C /usr/local/bin/migrate
 
 .PHONY: fly-seed
 fly-seed: ## Seed production via the deployed brexit-api image (idempotent).
-	flyctl ssh console --app brexit-api -C /usr/local/bin/seed
+	MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' flyctl ssh console --app brexit-api -C /usr/local/bin/seed
