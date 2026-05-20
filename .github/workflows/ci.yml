@@ -54,8 +54,13 @@ jobs:
             exit 1
           fi
 
+  # PR-only Dockerfile check. On push to main the deploy workflow builds
+  # and pushes the image via `flyctl deploy --build-only`, so duplicating
+  # the build here would be wasted CI minutes. Catching Dockerfile
+  # breakage at PR time keeps main green.
   docker:
     name: docker image builds
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
