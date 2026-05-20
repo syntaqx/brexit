@@ -186,8 +186,9 @@ export function customerAppOrigin(): string {
     const u = process.env.NEXT_PUBLIC_WEB_APP_URL;
     if (u) return u;
   }
-  // Local dev: customer app runs on :3000, sudo on :3001.
-  return "http://localhost:3000";
+  // Default to the hosted customer app; local dev overrides via
+  // NEXT_PUBLIC_WEB_APP_URL=http://localhost:3000 in apps/sudo/.env.
+  return "https://app.brexit.dev";
 }
 
 export function sudoOrigin(): string {

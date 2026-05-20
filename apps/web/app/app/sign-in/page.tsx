@@ -82,7 +82,7 @@ const PERSONAS: Persona[] = [
 ];
 
 const SUDO_SIGNIN_URL =
-  process.env.NEXT_PUBLIC_SUDO_SIGNIN_URL ?? "http://localhost:3001/sign-in";
+  process.env.NEXT_PUBLIC_SUDO_SIGNIN_URL ?? "https://sudo.brexit.dev/sign-in";
 
 export default function SignInPage() {
   return (

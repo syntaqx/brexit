@@ -58,10 +58,10 @@ const OPERATORS: Persona[] = [
 
 const CUSTOMER_SIGNIN_URL =
   process.env.NEXT_PUBLIC_CUSTOMER_SIGNIN_URL ??
-  "http://localhost:3000/app/sign-in";
+  "https://app.brexit.dev/sign-in";
 
 const MARKETING_URL =
-  process.env.NEXT_PUBLIC_MARKETING_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_MARKETING_URL ?? "https://brexit.dev";
 
 export default function SignInPage() {
   return (

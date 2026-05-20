@@ -17,7 +17,7 @@ import { Wordmark } from "@/app/_components/wordmark";
 // architecture credible, not to imply Brexit is a product.
 
 const SUDO_SIGNIN_URL =
-  process.env.NEXT_PUBLIC_SUDO_SIGNIN_URL ?? "http://localhost:3001/sign-in";
+  process.env.NEXT_PUBLIC_SUDO_SIGNIN_URL ?? "https://sudo.brexit.dev/sign-in";
 
 const VENDORS = [
   "lithic",
