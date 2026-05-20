@@ -1,0 +1,17 @@
+{
+    "name": "brexit",
+    "private": true,
+    "version": "0.0.0",
+    "packageManager": "pnpm@9.12.0",
+    "engines": {
+        "node": ">=20.11.0"
+    },
+    "scripts": {
+        "dev:web": "pnpm --filter @brexit/web dev",
+        "dev:sudo": "pnpm --filter @brexit/sudo dev",
+        "build:web": "pnpm --filter @brexit/web build",
+        "build:sudo": "pnpm --filter @brexit/sudo build",
+        "lint": "pnpm -r --parallel lint",
+        "typecheck": "pnpm -r --parallel typecheck"
+    }
+}

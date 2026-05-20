@@ -1,0 +1,44 @@
+# Keep the build context lean; everything Go needs is in the repo root +
+# go.{mod,sum} + internal/ + cmd/ + scripts/ + sqlc/ + openapi/.
+.git
+.github
+.vscode
+.idea
+
+# Frontends and their build outputs — they ship via Vercel, not Docker.
+apps
+sdk/node_modules
+sdk/dist
+node_modules
+**/node_modules
+**/.next
+**/dist
+**/build
+
+# Local-only state and outputs.
+bin
+outbox
+local-storage
+.tmp
+tmp
+coverage
+*.out
+*.log
+
+# Env files — Fly injects secrets at runtime.
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Docs and tooling that don't affect the binary.
+docs
+*.md
+LICENSE
+.editorconfig
+.gitattributes
+.gitignore
+
+# Local compose stack.
+compose.yml
+docker-compose.yml

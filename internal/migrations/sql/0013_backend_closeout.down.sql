@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS merchant_aliases;
+DROP TABLE IF EXISTS merchants;
+DROP TABLE IF EXISTS pipeline_transitions;
+DROP TABLE IF EXISTS pipeline_stages;
+DROP TABLE IF EXISTS activities;
+DROP TABLE IF EXISTS contacts;
+DROP TABLE IF EXISTS company_records;
+DROP TABLE IF EXISTS case_events;
+DROP TABLE IF EXISTS cases;
+DROP TABLE IF EXISTS auth_decisions;

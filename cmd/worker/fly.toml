@@ -1,0 +1,24 @@
+# brexit-worker — River-on-Postgres consumer for async work
+# (approvals expiry, cards saga, onboarding steps, etc.). No HTTP
+# surface, no migrations. Single region; scale by adding machines.
+
+app           = "brexit-worker"
+primary_region = "iad"
+
+[build]
+  dockerfile = "../../Dockerfile"
+
+[deploy]
+  strategy = "immediate"
+
+[processes]
+  app = "/usr/local/bin/worker"
+
+[env]
+  BREXIT_ENV = "production"
+  # Prototype default; same rationale as cmd/api/fly.toml.
+  BREXIT_DEFAULT_ADAPTER = "local"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

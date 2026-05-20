@@ -1,0 +1,5078 @@
+components:
+  schemas:
+    AccountingAccountDTO:
+      additionalProperties: false
+      properties:
+        account_type:
+          type: string
+        active:
+          type: boolean
+        currency:
+          type: string
+        external_id:
+          type: string
+        name:
+          type: string
+        sub_type:
+          type: string
+      required:
+        - external_id
+        - name
+        - account_type
+        - active
+      type: object
+    AccountingConnectionDTO:
+      additionalProperties: false
+      properties:
+        customer_id:
+          type: string
+        expires_at:
+          format: date-time
+          type: string
+        realm_id:
+          type: string
+        vendor:
+          type: string
+      required:
+        - customer_id
+        - vendor
+        - realm_id
+        - expires_at
+      type: object
+    AdapterConfigDTO:
+      additionalProperties: false
+      properties:
+        adapter_id:
+          type: string
+        capability:
+          type: string
+        customer_id:
+          type: string
+        reason:
+          type: string
+        set_at:
+          format: date-time
+          type: string
+        set_by_operator:
+          type: string
+      required:
+        - customer_id
+        - capability
+        - adapter_id
+        - set_at
+      type: object
+    AdapterConfigOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AdapterConfigOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        adapter:
+          $ref: "#/components/schemas/AdapterConfigDTO"
+      required:
+        - adapter
+      type: object
+    AddMerchantAliasRequest:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AddMerchantAliasRequest.json
+          format: uri
+          readOnly: true
+          type: string
+        descriptor:
+          minLength: 1
+          type: string
+        source:
+          type: string
+      required:
+        - descriptor
+      type: object
+    AddMerchantAliasResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AddMerchantAliasResponse.json
+          format: uri
+          readOnly: true
+          type: string
+        added:
+          type: boolean
+      required:
+        - added
+      type: object
+    AdminCaseRow:
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+        id:
+          type: string
+        priority:
+          type: string
+        status:
+          type: string
+        subject:
+          type: string
+      required:
+        - id
+        - subject
+        - status
+        - priority
+        - created_at
+      type: object
+    AdminCustomerProfileOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AdminCustomerProfileOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        cases:
+          items:
+            $ref: "#/components/schemas/AdminCaseRow"
+          type:
+            - array
+            - "null"
+        counts:
+          $ref: "#/components/schemas/CountsStruct"
+        customer:
+          $ref: "#/components/schemas/CustomerStruct"
+        entities:
+          items:
+            $ref: "#/components/schemas/AdminEntityRow"
+          type:
+            - array
+            - "null"
+        members:
+          items:
+            $ref: "#/components/schemas/AdminMemberRow"
+          type:
+            - array
+            - "null"
+      required:
+        - customer
+        - entities
+        - members
+        - cases
+        - counts
+      type: object
+    AdminCustomerRow:
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+        entity_count:
+          format: int64
+          type: integer
+        health_score:
+          format: int64
+          type: integer
+        id:
+          type: string
+        legal_name:
+          type: string
+        lifecycle_stage:
+          type: string
+        open_cases:
+          format: int64
+          type: integer
+        primary_domain:
+          type: string
+        user_count:
+          format: int64
+          type: integer
+      required:
+        - id
+        - legal_name
+        - lifecycle_stage
+        - entity_count
+        - user_count
+        - open_cases
+      type: object
+    AdminCustomersListOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AdminCustomersListOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customers:
+          items:
+            $ref: "#/components/schemas/AdminCustomerRow"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - customers
+        - total
+      type: object
+    AdminEntityRow:
+      additionalProperties: false
+      properties:
+        card_count:
+          format: int64
+          type: integer
+        country:
+          type: string
+        dba:
+          type: string
+        entity_type:
+          type: string
+        id:
+          type: string
+        is_primary:
+          type: boolean
+        legal_name:
+          type: string
+      required:
+        - id
+        - legal_name
+        - country
+        - entity_type
+        - is_primary
+        - card_count
+      type: object
+    AdminMemberRow:
+      additionalProperties: false
+      properties:
+        customer_role:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+        user_id:
+          type: string
+      required:
+        - user_id
+        - email
+        - customer_role
+        - status
+      type: object
+    AdminQueueSummaryOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AdminQueueSummaryOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        open_cases:
+          format: int64
+          type: integer
+        overdue_cases:
+          format: int64
+          type: integer
+        pending_applications:
+          format: int64
+          type: integer
+        pending_approvals:
+          format: int64
+          type: integer
+        untriaged_declines:
+          format: int64
+          type: integer
+      required:
+        - pending_applications
+        - pending_approvals
+        - untriaged_declines
+        - open_cases
+        - overdue_cases
+      type: object
+    AdminSearchHit:
+      additionalProperties: false
+      properties:
+        customer_id:
+          type: string
+        href:
+          type: string
+        id:
+          type: string
+        label:
+          type: string
+        sublabel:
+          type: string
+        type:
+          type: string
+      required:
+        - type
+        - id
+        - label
+        - href
+      type: object
+    AdminSearchOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AdminSearchOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        hits:
+          items:
+            $ref: "#/components/schemas/AdminSearchHit"
+          type:
+            - array
+            - "null"
+      required:
+        - hits
+      type: object
+    AuditEventDTO:
+      additionalProperties: false
+      properties:
+        actor_id:
+          type: string
+        actor_type:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        customer_id:
+          type: string
+        event_type:
+          type: string
+        id:
+          format: int64
+          type: integer
+        legal_entity_id:
+          type: string
+        payload:
+          additionalProperties: {}
+          type: object
+        request_id:
+          type: string
+        subject_id:
+          type: string
+        subject_type:
+          type: string
+      required:
+        - id
+        - actor_type
+        - subject_type
+        - subject_id
+        - event_type
+        - payload
+        - created_at
+      type: object
+    AuthDecisionDTO:
+      additionalProperties: false
+      properties:
+        amount_minor:
+          format: int64
+          type: integer
+        card_external_id:
+          type: string
+        card_id:
+          type: string
+        cardholder_id:
+          type: string
+        currency:
+          type: string
+        customer_id:
+          type: string
+        decided_at:
+          format: date-time
+          type: string
+        decision:
+          type: string
+        decline_reason:
+          type: string
+        external_ref:
+          type: string
+        fraud_score:
+          format: int64
+          type: integer
+        hold_id:
+          type: string
+        id:
+          format: int64
+          type: integer
+        idempotent:
+          type: boolean
+        latency_micros:
+          format: int64
+          type: integer
+        legal_entity_id:
+          type: string
+        merchant_country:
+          type: string
+        merchant_mcc:
+          type: string
+        merchant_name:
+          type: string
+        policy_match:
+          type: string
+        review_state:
+          type: string
+        reviewed_at:
+          format: date-time
+          type: string
+        reviewed_by:
+          type: string
+      required:
+        - id
+        - decided_at
+        - card_external_id
+        - amount_minor
+        - currency
+        - decision
+        - latency_micros
+      type: object
+    AuthDecisionOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/AuthDecisionOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        decision:
+          $ref: "#/components/schemas/AuthDecisionDTO"
+      required:
+        - decision
+      type: object
+    BankAccountDTO:
+      additionalProperties: false
+      properties:
+        account_number:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        id:
+          type: string
+        legal_entity_id:
+          type: string
+        nickname:
+          type: string
+        routing_number:
+          type: string
+        status:
+          type: string
+      required:
+        - id
+        - legal_entity_id
+        - status
+        - currency
+        - created_at
+      type: object
+    BankAccountOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/BankAccountOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        account:
+          $ref: "#/components/schemas/BankAccountDTO"
+      required:
+        - account
+      type: object
+    CardDTO:
+      additionalProperties: false
+      properties:
+        brand:
+          type: string
+        cardholder_id:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        funding_account_id:
+          type: string
+        id:
+          type: string
+        last4:
+          type: string
+        legal_entity_id:
+          type: string
+        limit_currency:
+          type: string
+        limit_minor:
+          format: int64
+          type: integer
+        nickname:
+          type: string
+        status:
+          type: string
+        type:
+          type: string
+      required:
+        - id
+        - cardholder_id
+        - legal_entity_id
+        - type
+        - status
+        - last4
+        - brand
+        - limit_minor
+        - limit_currency
+        - created_at
+      type: object
+    CardOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CardOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        card:
+          $ref: "#/components/schemas/CardDTO"
+      required:
+        - card
+      type: object
+    CountsStruct:
+      additionalProperties: false
+      properties:
+        applications:
+          format: int64
+          type: integer
+        cards:
+          format: int64
+          type: integer
+        open_cases:
+          format: int64
+          type: integer
+        pending_approvals:
+          format: int64
+          type: integer
+      required:
+        - cards
+        - open_cases
+        - pending_approvals
+        - applications
+      type: object
+    CreateCardInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateCardInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        cardholder_id:
+          description: Cardholder user ID (usr_...)
+          examples:
+            - usr_01h...
+          type: string
+        funding_account_id:
+          description: Ledger account to spend against. Auto-provisioned if omitted.
+          type: string
+        legal_entity_id:
+          description: Owning legal entity (ent_...). Optional when X-Brexit-Entity header is set or the principal has exactly one entity.
+          type: string
+        limit_currency:
+          default: USD
+          description: ISO 4217 (or BXP)
+          type: string
+        limit_minor:
+          description: Spend limit in minor units of currency
+          format: int64
+          minimum: 100
+          type: integer
+        nickname:
+          type: string
+        type:
+          enum:
+            - virtual
+            - physical
+          type: string
+      required:
+        - cardholder_id
+        - type
+        - limit_minor
+        - limit_currency
+      type: object
+    CreateLinkTokenInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateLinkTokenInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer_id:
+          description: Customer the link is being created for
+          type: string
+        legal_entity_id:
+          description: Legal entity the account will fund
+          type: string
+      required:
+        - customer_id
+        - legal_entity_id
+      type: object
+    CreateLinkTokenOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateLinkTokenOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        link_token:
+          $ref: "#/components/schemas/LinkTokenDTO"
+      required:
+        - link_token
+      type: object
+    CreateMerchantRequest:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateMerchantRequest.json
+          format: uri
+          readOnly: true
+          type: string
+        canonical_name:
+          minLength: 1
+          type: string
+        category:
+          type: string
+        country:
+          type: string
+        primary_mcc:
+          type: string
+        risk_score:
+          format: int64
+          maximum: 100
+          minimum: 0
+          type: integer
+      required:
+        - canonical_name
+      type: object
+    CreateMerchantResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateMerchantResponse.json
+          format: uri
+          readOnly: true
+          type: string
+        merchant:
+          $ref: "#/components/schemas/MerchantDTO"
+      required:
+        - merchant
+      type: object
+    CreateOperatorInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateOperatorInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        email:
+          minLength: 3
+          type: string
+        name:
+          minLength: 1
+          type: string
+        roles:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+      required:
+        - email
+        - name
+      type: object
+    CreateTokenInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateTokenInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer_scope:
+          description: Optional ID of a single customer to scope the token to. Must be a customer the principal has access to.
+          type: string
+        label:
+          description: Human-readable identifier (e.g. 'CI bot', 'iPhone')
+          maxLength: 120
+          minLength: 1
+          type: string
+      required:
+        - label
+      type: object
+    CreateTokenOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/CreateTokenOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        token:
+          $ref: "#/components/schemas/IssuedTokenDTO"
+      required:
+        - token
+      type: object
+    CustomerStruct:
+      additionalProperties: false
+      properties:
+        created_at:
+          type: string
+        credit_currency:
+          type: string
+        credit_limit_minor:
+          format: int64
+          type: integer
+        health_score:
+          format: int64
+          type: integer
+        id:
+          type: string
+        legal_name:
+          type: string
+        lifecycle_stage:
+          type: string
+        primary_domain:
+          type: string
+      required:
+        - id
+        - legal_name
+        - lifecycle_stage
+      type: object
+    DashboardCustomerDTO:
+      additionalProperties: false
+      properties:
+        customer_id:
+          type: string
+        entities:
+          items:
+            $ref: "#/components/schemas/DashboardEntityDTO"
+          type:
+            - array
+            - "null"
+        legal_name:
+          type: string
+        lifecycle_stage:
+          type: string
+      required:
+        - customer_id
+        - legal_name
+        - lifecycle_stage
+        - entities
+      type: object
+    DashboardEntityDTO:
+      additionalProperties: false
+      properties:
+        card_count:
+          format: int64
+          type: integer
+        country:
+          type: string
+        currency:
+          type: string
+        dba:
+          type: string
+        hold_minor:
+          format: int64
+          type: integer
+        is_primary:
+          type: boolean
+        legal_entity_id:
+          type: string
+        legal_name:
+          type: string
+        posted_minor:
+          format: int64
+          type: integer
+      required:
+        - legal_entity_id
+        - legal_name
+        - country
+        - is_primary
+        - card_count
+        - posted_minor
+        - hold_minor
+      type: object
+    DashboardOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/DashboardOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer:
+          $ref: "#/components/schemas/DashboardCustomerDTO"
+        open_cases:
+          format: int64
+          type: integer
+        pending_approvals:
+          format: int64
+          type: integer
+        recent:
+          items:
+            $ref: "#/components/schemas/DashboardRecentDTO"
+          type:
+            - array
+            - "null"
+        unread_notifications:
+          format: int64
+          type: integer
+      required:
+        - customer
+        - pending_approvals
+        - unread_notifications
+        - open_cases
+        - recent
+      type: object
+    DashboardRecentDTO:
+      additionalProperties: false
+      properties:
+        amount_minor:
+          format: int64
+          type: integer
+        counterparty:
+          type: string
+        currency:
+          type: string
+        id:
+          type: string
+        kind:
+          type: string
+        legal_entity_id:
+          type: string
+        occurred_at:
+          format: date-time
+          type: string
+        status:
+          type: string
+      required:
+        - kind
+        - id
+        - legal_entity_id
+        - occurred_at
+        - amount_minor
+        - currency
+      type: object
+    DeleteAdapterConfigOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/DeleteAdapterConfigOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        deleted:
+          type: boolean
+      required:
+        - deleted
+      type: object
+    DeleteConnectionOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/DeleteConnectionOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        ok:
+          type: boolean
+      required:
+        - ok
+      type: object
+    EmailReceiptOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/EmailReceiptOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        accepted_at:
+          format: date-time
+          type: string
+        provider_id:
+          type: string
+      required:
+        - provider_id
+        - accepted_at
+      type: object
+    EmployeeDTO:
+      additionalProperties: false
+      properties:
+        annual_salary_minor:
+          format: int64
+          type: integer
+        department:
+          type: string
+        email:
+          type: string
+        external_id:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        manager_external_id:
+          type: string
+        salary_currency:
+          type: string
+        start_date:
+          type: string
+        status:
+          type: string
+        termination_date:
+          type: string
+        title:
+          type: string
+      required:
+        - external_id
+        - email
+        - first_name
+        - last_name
+        - status
+      type: object
+    EmployeeOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/EmployeeOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        employee:
+          $ref: "#/components/schemas/EmployeeDTO"
+      required:
+        - employee
+      type: object
+    ErrorDetail:
+      additionalProperties: false
+      properties:
+        location:
+          description: Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id'
+          type: string
+        message:
+          description: Error message text
+          type: string
+        value:
+          description: The value at the given location
+      type: object
+    ErrorModel:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ErrorModel.json
+          format: uri
+          readOnly: true
+          type: string
+        detail:
+          description: A human-readable explanation specific to this occurrence of the problem.
+          examples:
+            - Property foo is required but is missing.
+          type: string
+        errors:
+          description: Optional list of individual error details
+          items:
+            $ref: "#/components/schemas/ErrorDetail"
+          type:
+            - array
+            - "null"
+        instance:
+          description: A URI reference that identifies the specific occurrence of the problem.
+          examples:
+            - https://example.com/error-log/abc123
+          format: uri
+          type: string
+        status:
+          description: HTTP status code
+          examples:
+            - 400
+          format: int64
+          type: integer
+        title:
+          description: A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
+          examples:
+            - Bad Request
+          type: string
+        type:
+          default: about:blank
+          description: A URI reference to human-readable documentation for the error.
+          examples:
+            - https://example.com/errors/example
+          format: uri
+          type: string
+      type: object
+    ExchangePublicTokenInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ExchangePublicTokenInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer_id:
+          type: string
+        public_token:
+          description: Public token returned by the vendor's link UI
+          type: string
+      required:
+        - customer_id
+        - public_token
+      type: object
+    ExchangePublicTokenOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ExchangePublicTokenOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        accounts:
+          items:
+            $ref: "#/components/schemas/LinkedAccountDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - accounts
+      type: object
+    GetMerchantResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/GetMerchantResponse.json
+          format: uri
+          readOnly: true
+          type: string
+        merchant:
+          $ref: "#/components/schemas/MerchantDTO"
+      required:
+        - merchant
+      type: object
+    HealthOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/HealthOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        status:
+          examples:
+            - ok
+          type: string
+        time:
+          format: date-time
+          type: string
+      required:
+        - status
+        - time
+      type: object
+    ImpersonateStartInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ImpersonateStartInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        label:
+          type: string
+        reason:
+          description: Free-text reason recorded to the audit log.
+          minLength: 3
+          type: string
+      required:
+        - reason
+      type: object
+    ImpersonateStartOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ImpersonateStartOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        token:
+          $ref: "#/components/schemas/ImpersonateTokenDTO"
+      required:
+        - token
+      type: object
+    ImpersonateTokenDTO:
+      additionalProperties: false
+      properties:
+        customer_id:
+          type: string
+        label:
+          type: string
+        plaintext:
+          type: string
+        token_id:
+          type: string
+      required:
+        - token_id
+        - plaintext
+        - customer_id
+        - label
+      type: object
+    IndividualInquiryDTO:
+      additionalProperties: false
+      properties:
+        completed_at:
+          type: string
+        created_at:
+          type: string
+        documents:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        external_id:
+          type: string
+        id:
+          type: string
+        reason:
+          type: string
+        result:
+          type: string
+        user_id:
+          type: string
+      required:
+        - id
+        - external_id
+        - user_id
+        - result
+        - created_at
+      type: object
+    InitiateTransferInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/InitiateTransferInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        account_id:
+          type: string
+        amount_minor:
+          format: int64
+          minimum: 1
+          type: integer
+        counterparty_account:
+          type: string
+        counterparty_name:
+          type: string
+        counterparty_routing:
+          type: string
+        currency:
+          default: USD
+          type: string
+        direction:
+          enum:
+            - debit
+            - credit
+          type: string
+        external_ref:
+          type: string
+        memo:
+          type: string
+      required:
+        - account_id
+        - direction
+        - amount_minor
+      type: object
+    InjectEventInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/InjectEventInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        payload:
+          additionalProperties: {}
+          description: Arbitrary JSON forwarded verbatim.
+          type: object
+        route:
+          description: Path on the webhooks binary, e.g. /v1/webhooks/plaid/transactions
+          type: string
+      required:
+        - route
+        - payload
+      type: object
+    InjectEventOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/InjectEventOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        response:
+          type: string
+        status:
+          format: int64
+          type: integer
+      required:
+        - status
+        - response
+      type: object
+    InviteMemberInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/InviteMemberInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        email:
+          format: email
+          type: string
+        role:
+          enum:
+            - owner
+            - admin
+            - manager
+            - employee
+            - bookkeeper
+          type: string
+      required:
+        - email
+        - role
+      type: object
+    InviteMemberOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/InviteMemberOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+      required:
+        - status
+        - email
+        - role
+      type: object
+    InvoiceResultOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/InvoiceResultOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        confidence_score:
+          format: double
+          type: number
+        currency:
+          type: string
+        due_date:
+          format: date-time
+          type: string
+        invoice_date:
+          format: date-time
+          type: string
+        invoice_number:
+          type: string
+        line_items:
+          items:
+            $ref: "#/components/schemas/LineItemDTO"
+          type:
+            - array
+            - "null"
+        subtotal_minor:
+          format: int64
+          type: integer
+        tax_minor:
+          format: int64
+          type: integer
+        total_minor:
+          format: int64
+          type: integer
+        vendor_address:
+          type: string
+        vendor_name:
+          type: string
+        vendor_tax_id:
+          type: string
+      required:
+        - subtotal_minor
+        - tax_minor
+        - total_minor
+        - confidence_score
+      type: object
+    IssuedTokenDTO:
+      additionalProperties: false
+      properties:
+        plaintext:
+          description: Returned exactly once. Cannot be recovered.
+          type: string
+      required:
+        - plaintext
+      type: object
+    KycOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/KycOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        inquiry:
+          $ref: "#/components/schemas/IndividualInquiryDTO"
+      required:
+        - inquiry
+      type: object
+    LineItemDTO:
+      additionalProperties: false
+      properties:
+        category:
+          type: string
+        description:
+          type: string
+        quantity:
+          format: double
+          type: number
+        total_minor:
+          format: int64
+          type: integer
+        unit_price_minor:
+          format: int64
+          type: integer
+      type: object
+    LinkOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/LinkOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        link:
+          $ref: "#/components/schemas/LinkedAccountDTO"
+      required:
+        - link
+      type: object
+    LinkTokenDTO:
+      additionalProperties: false
+      properties:
+        expires_at:
+          type: string
+        token:
+          type: string
+      required:
+        - token
+        - expires_at
+      type: object
+    LinkedAccountDTO:
+      additionalProperties: false
+      properties:
+        account_name:
+          type: string
+        account_type:
+          type: string
+        available_minor:
+          format: int64
+          type: integer
+        currency:
+          type: string
+        current_minor:
+          format: int64
+          type: integer
+        customer_id:
+          type: string
+        external_id:
+          type: string
+        id:
+          type: string
+        institution_name:
+          type: string
+        linked_at:
+          type: string
+        mask:
+          type: string
+      required:
+        - id
+        - external_id
+        - customer_id
+        - institution_name
+        - account_name
+        - account_type
+        - mask
+        - currency
+        - available_minor
+        - current_minor
+        - linked_at
+      type: object
+    ListAccountsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListAccountsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        accounts:
+          items:
+            $ref: "#/components/schemas/AccountingAccountDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - accounts
+      type: object
+    ListAdapterConfigOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListAdapterConfigOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        adapters:
+          items:
+            $ref: "#/components/schemas/AdapterConfigDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - adapters
+      type: object
+    ListAuditEventsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListAuditEventsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        events:
+          items:
+            $ref: "#/components/schemas/AuditEventDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - events
+      type: object
+    ListAuthDecisionsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListAuthDecisionsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        decisions:
+          items:
+            $ref: "#/components/schemas/AuthDecisionDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - decisions
+      type: object
+    ListBankAccountsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListBankAccountsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        accounts:
+          items:
+            $ref: "#/components/schemas/BankAccountDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - accounts
+      type: object
+    ListCardDecisionsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListCardDecisionsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        decisions:
+          items:
+            $ref: "#/components/schemas/AuthDecisionDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - decisions
+      type: object
+    ListCardsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListCardsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        cards:
+          items:
+            $ref: "#/components/schemas/CardDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - cards
+      type: object
+    ListConnectionsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListConnectionsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        connections:
+          items:
+            $ref: "#/components/schemas/AccountingConnectionDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - connections
+      type: object
+    ListEmployeesOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListEmployeesOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        employees:
+          items:
+            $ref: "#/components/schemas/EmployeeDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - employees
+      type: object
+    ListLinksOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListLinksOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        links:
+          items:
+            $ref: "#/components/schemas/LinkedAccountDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - links
+      type: object
+    ListMembersOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListMembersOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        members:
+          items:
+            $ref: "#/components/schemas/MemberRow"
+          type:
+            - array
+            - "null"
+      required:
+        - members
+      type: object
+    ListNotificationsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListNotificationsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        notifications:
+          items:
+            $ref: "#/components/schemas/NotificationDTO"
+          type:
+            - array
+            - "null"
+        unread_count:
+          format: int64
+          type: integer
+      required:
+        - notifications
+        - unread_count
+      type: object
+    ListOperatorsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListOperatorsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        operators:
+          items:
+            $ref: "#/components/schemas/OperatorDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - operators
+      type: object
+    ListTokensOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListTokensOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        tokens:
+          items:
+            $ref: "#/components/schemas/TokenDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - tokens
+      type: object
+    ListTransactionsOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListTransactionsOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        transactions:
+          items:
+            $ref: "#/components/schemas/TransactionListItemDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - transactions
+      type: object
+    ListTransfersOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ListTransfersOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        transfers:
+          items:
+            $ref: "#/components/schemas/TransferDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - transfers
+      type: object
+    LookupMerchantRequest:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/LookupMerchantRequest.json
+          format: uri
+          readOnly: true
+          type: string
+        descriptor:
+          minLength: 1
+          type: string
+      required:
+        - descriptor
+      type: object
+    LookupMerchantResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/LookupMerchantResponse.json
+          format: uri
+          readOnly: true
+          type: string
+        match:
+          $ref: "#/components/schemas/MerchantMatchDTO"
+      required:
+        - match
+      type: object
+    MarkAllNotificationsReadOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/MarkAllNotificationsReadOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        marked_read:
+          format: int64
+          type: integer
+      required:
+        - marked_read
+      type: object
+    MeEntityRoleDTO:
+      additionalProperties: false
+      properties:
+        entity_role:
+          type: string
+        legal_entity_id:
+          type: string
+      required:
+        - legal_entity_id
+        - entity_role
+      type: object
+    MeMembershipDTO:
+      additionalProperties: false
+      properties:
+        customer_id:
+          type: string
+        customer_role:
+          type: string
+        entities:
+          items:
+            $ref: "#/components/schemas/MeEntityRoleDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - customer_id
+        - customer_role
+      type: object
+    MeOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/MeOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer_scope:
+          type: string
+        email:
+          type: string
+        kind:
+          type: string
+        memberships:
+          items:
+            $ref: "#/components/schemas/MeMembershipDTO"
+          type:
+            - array
+            - "null"
+        operator_id:
+          type: string
+        operator_roles:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        user_id:
+          type: string
+      required:
+        - kind
+        - email
+      type: object
+    MeSummaryOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/MeSummaryOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        enrichment_review_size:
+          format: int64
+          type: integer
+        open_cases:
+          format: int64
+          type: integer
+        pending_applications:
+          format: int64
+          type: integer
+        pending_approvals:
+          format: int64
+          type: integer
+        unread_notifications:
+          format: int64
+          type: integer
+        untriaged_declines:
+          format: int64
+          type: integer
+      required:
+        - pending_approvals
+        - unread_notifications
+        - open_cases
+      type: object
+    MemberRow:
+      additionalProperties: false
+      properties:
+        accepted_at:
+          type: string
+        customer_role:
+          type: string
+        email:
+          type: string
+        entities:
+          format: int64
+          type: integer
+        name:
+          type: string
+        status:
+          type: string
+        user_id:
+          type: string
+      required:
+        - user_id
+        - email
+        - customer_role
+        - status
+        - entities
+      type: object
+    MerchantDTO:
+      additionalProperties: false
+      properties:
+        canonical_name:
+          type: string
+        category:
+          type: string
+        country:
+          type: string
+        id:
+          type: string
+        primary_mcc:
+          type: string
+        risk_score:
+          format: int64
+          type: integer
+      required:
+        - id
+        - canonical_name
+        - risk_score
+      type: object
+    MerchantMatchDTO:
+      additionalProperties: false
+      properties:
+        canonical_name:
+          type: string
+        category:
+          type: string
+        confidence:
+          format: double
+          type: number
+        country:
+          type: string
+        merchant_id:
+          type: string
+        primary_mcc:
+          type: string
+        risk_score:
+          format: int64
+          type: integer
+        source:
+          type: string
+      required:
+        - merchant_id
+        - canonical_name
+        - risk_score
+        - confidence
+        - source
+      type: object
+    MerchantStruct:
+      additionalProperties: false
+      properties:
+        country:
+          type: string
+        mcc:
+          type: string
+        name:
+          type: string
+      type: object
+    NotificationDTO:
+      additionalProperties: false
+      properties:
+        body:
+          type: string
+        category:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        id:
+          format: int64
+          type: integer
+        link_href:
+          type: string
+        metadata:
+          additionalProperties: {}
+          type: object
+        read_at:
+          format: date-time
+          type: string
+        related_id:
+          type: string
+        related_subject:
+          type: string
+        severity:
+          type: string
+        subject:
+          type: string
+      required:
+        - id
+        - category
+        - severity
+        - subject
+        - created_at
+      type: object
+    OauthCallbackOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/OauthCallbackOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        connection:
+          $ref: "#/components/schemas/AccountingConnectionDTO"
+      required:
+        - connection
+      type: object
+    OauthURLInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/OauthURLInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer_id:
+          type: string
+      required:
+        - customer_id
+      type: object
+    OauthURLOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/OauthURLOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        state:
+          type: string
+        url:
+          type: string
+      required:
+        - url
+        - state
+      type: object
+    OpenAccountInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/OpenAccountInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        currency:
+          default: USD
+          type: string
+        legal_entity_id:
+          description: Optional when X-Brexit-Entity header is set or the principal has exactly one entity.
+          type: string
+        nickname:
+          type: string
+      type: object
+    OperatorDTO:
+      additionalProperties: false
+      properties:
+        active:
+          type: boolean
+        created_at:
+          format: date-time
+          type: string
+        email:
+          type: string
+        id:
+          type: string
+        name:
+          type: string
+        roles:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+      required:
+        - id
+        - email
+        - name
+        - roles
+        - active
+        - created_at
+      type: object
+    OperatorOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/OperatorOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        operator:
+          $ref: "#/components/schemas/OperatorDTO"
+      required:
+        - operator
+      type: object
+    ParseInvoiceInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ParseInvoiceInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        content_type:
+          type: string
+        data_base64:
+          type: string
+        file_name:
+          type: string
+      required:
+        - file_name
+        - content_type
+        - data_base64
+      type: object
+    ParseReceiptInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ParseReceiptInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        content_type:
+          type: string
+        data_base64:
+          type: string
+        file_name:
+          type: string
+      required:
+        - file_name
+        - content_type
+        - data_base64
+      type: object
+    PingConnectionOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/PingConnectionOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        ok:
+          type: boolean
+      required:
+        - ok
+      type: object
+    PresignGetInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/PresignGetInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bucket:
+          type: string
+        key:
+          type: string
+        ttl_seconds:
+          default: 900
+          format: int64
+          type: integer
+      required:
+        - bucket
+        - key
+      type: object
+    PresignPutInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/PresignPutInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bucket:
+          type: string
+        content_type:
+          type: string
+        key:
+          type: string
+        ttl_seconds:
+          default: 900
+          format: int64
+          type: integer
+      required:
+        - bucket
+        - key
+      type: object
+    PresignedURLOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/PresignedURLOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        expires_at:
+          format: date-time
+          type: string
+        method:
+          type: string
+        url:
+          type: string
+      required:
+        - url
+        - method
+        - expires_at
+      type: object
+    PrincipalSummary:
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+        first_name:
+          type: string
+        is_operator:
+          type: boolean
+        last_name:
+          type: string
+        operator_id:
+          type: string
+        roles:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        user_id:
+          type: string
+      required:
+        - email
+        - is_operator
+      type: object
+    ReceiptResultOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ReceiptResultOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        confidence_score:
+          format: double
+          type: number
+        currency:
+          type: string
+        last4:
+          type: string
+        line_items:
+          items:
+            $ref: "#/components/schemas/LineItemDTO"
+          type:
+            - array
+            - "null"
+        merchant_address:
+          type: string
+        merchant_name:
+          type: string
+        merchant_phone:
+          type: string
+        payment_method:
+          type: string
+        subtotal_minor:
+          format: int64
+          type: integer
+        tax_minor:
+          format: int64
+          type: integer
+        tip_minor:
+          format: int64
+          type: integer
+        total_minor:
+          format: int64
+          type: integer
+        transaction_date:
+          format: date-time
+          type: string
+      required:
+        - subtotal_minor
+        - tax_minor
+        - tip_minor
+        - total_minor
+        - confidence_score
+      type: object
+    ReviewAuthDecisionInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ReviewAuthDecisionInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        state:
+          enum:
+            - confirmed_fraud
+            - false_positive
+            - dismissed
+          type: string
+      required:
+        - state
+      type: object
+    ScreenInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ScreenInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        country:
+          type: string
+        name:
+          type: string
+      required:
+        - name
+      type: object
+    ScreenOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/ScreenOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        hits:
+          items:
+            $ref: "#/components/schemas/WatchlistHitDTO"
+          type:
+            - array
+            - "null"
+      required:
+        - hits
+      type: object
+    SendEmailInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SendEmailInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bcc:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        cc:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        from:
+          type: string
+        html:
+          type: string
+        idempotency_key:
+          type: string
+        reply_to:
+          type: string
+        subject:
+          type: string
+        tags:
+          additionalProperties:
+            type: string
+          type: object
+        text:
+          type: string
+        to:
+          items:
+            type: string
+          minItems: 1
+          type:
+            - array
+            - "null"
+      required:
+        - to
+        - subject
+      type: object
+    SendSMSInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SendSMSInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        body:
+          type: string
+        from:
+          type: string
+        to:
+          type: string
+      required:
+        - to
+        - body
+      type: object
+    SetAdapterConfigInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SetAdapterConfigInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        adapter_id:
+          minLength: 1
+          type: string
+        reason:
+          type: string
+      required:
+        - adapter_id
+      type: object
+    SimulateAuthInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SimulateAuthInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        amount_minor:
+          description: Auth amount in minor units.
+          format: int64
+          minimum: 1
+          type: integer
+        currency:
+          description: ISO 4217. Defaults to the card's limit currency.
+          type: string
+        external_ref:
+          description: Vendor auth token; defaults to a generated one.
+          type: string
+        merchant:
+          $ref: "#/components/schemas/MerchantStruct"
+      required:
+        - amount_minor
+      type: object
+    SimulateAuthOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SimulateAuthOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        decline_reason:
+          type: string
+        fraud_score:
+          format: int64
+          type: integer
+        hold_id:
+          type: string
+        idempotent:
+          type: boolean
+        latency_micros:
+          format: int64
+          type: integer
+        policy_match:
+          type: string
+        result:
+          type: string
+      required:
+        - result
+        - latency_micros
+      type: object
+    SmsReceiptOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SmsReceiptOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        accepted_at:
+          format: date-time
+          type: string
+        provider_id:
+          type: string
+      required:
+        - provider_id
+        - accepted_at
+      type: object
+    SsoExchangeInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SsoExchangeInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        code:
+          minLength: 1
+          type: string
+        label:
+          description: Label for the minted bearer token. Defaults to the user-agent or 'web session'.
+          type: string
+        redirect_uri:
+          type: string
+        surface:
+          enum:
+            - customers
+            - sudo
+          type: string
+      required:
+        - surface
+        - code
+        - redirect_uri
+      type: object
+    SsoExchangeOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SsoExchangeOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        principal:
+          $ref: "#/components/schemas/PrincipalSummary"
+        token:
+          $ref: "#/components/schemas/IssuedTokenDTO"
+      required:
+        - token
+        - principal
+      type: object
+    SsoStartInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SsoStartInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        redirect_uri:
+          description: Where the IdP should send the user back.
+          type: string
+        state:
+          description: Opaque CSRF/round-trip state. Echoed back on callback.
+          type: string
+        surface:
+          description: Which sign-in surface to start. Selects the SSO environment.
+          enum:
+            - customers
+            - sudo
+          type: string
+      required:
+        - surface
+        - redirect_uri
+      type: object
+    SsoStartOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SsoStartOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        authorization_url:
+          type: string
+      required:
+        - authorization_url
+      type: object
+    StartKYCInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/StartKYCInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        address:
+          type: string
+        country:
+          description: ISO 3166-1 alpha-2
+          type: string
+        date_of_birth:
+          description: ISO 8601 date
+          type: string
+        email:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        user_id:
+          type: string
+      required:
+        - user_id
+        - email
+        - first_name
+        - last_name
+        - country
+      type: object
+    SyncHRISInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SyncHRISInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        customer_id:
+          type: string
+      required:
+        - customer_id
+      type: object
+    SyncHRISOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/SyncHRISOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        added:
+          format: int64
+          type: integer
+        synced_at:
+          type: string
+        terminated:
+          format: int64
+          type: integer
+        updated:
+          format: int64
+          type: integer
+      required:
+        - added
+        - updated
+        - terminated
+        - synced_at
+      type: object
+    TerminateCardInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/TerminateCardInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        reason:
+          type: string
+      type: object
+    TokenDTO:
+      additionalProperties: false
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        customer_scope:
+          type: string
+        id:
+          type: string
+        label:
+          type: string
+        last_used_at:
+          format: date-time
+          type: string
+      required:
+        - id
+        - label
+        - created_at
+      type: object
+    TransactionListItemDTO:
+      additionalProperties: false
+      properties:
+        amount_minor:
+          format: int64
+          type: integer
+        counterparty:
+          type: string
+        currency:
+          type: string
+        external_ref:
+          type: string
+        id:
+          type: string
+        kind:
+          type: string
+        legal_entity_id:
+          type: string
+        memo:
+          type: string
+        occurred_at:
+          format: date-time
+          type: string
+        status:
+          type: string
+        type:
+          type: string
+      required:
+        - kind
+        - id
+        - legal_entity_id
+        - occurred_at
+        - amount_minor
+        - currency
+      type: object
+    TransferDTO:
+      additionalProperties: false
+      properties:
+        account_id:
+          type: string
+        amount_minor:
+          format: int64
+          type: integer
+        counterparty_account:
+          type: string
+        counterparty_name:
+          type: string
+        counterparty_routing:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        direction:
+          type: string
+        external_ref:
+          type: string
+        id:
+          type: string
+        memo:
+          type: string
+        settled_at:
+          format: date-time
+          type: string
+        status:
+          type: string
+      required:
+        - id
+        - account_id
+        - direction
+        - amount_minor
+        - currency
+        - status
+        - created_at
+      type: object
+    TransferOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/TransferOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        transfer:
+          $ref: "#/components/schemas/TransferDTO"
+      required:
+        - transfer
+      type: object
+    UnlinkOutputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/UnlinkOutputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        unlinked:
+          type: boolean
+      required:
+        - unlinked
+      type: object
+    UpdateCardInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/UpdateCardInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        limit_currency:
+          type: string
+        limit_minor:
+          format: int64
+          type: integer
+        nickname:
+          type: string
+        status:
+          enum:
+            - active
+            - frozen
+            - terminated
+          type: string
+      type: object
+    UpdateOperatorInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - //schemas/UpdateOperatorInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        active:
+          type: boolean
+        name:
+          type: string
+        roles:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+      type: object
+    WatchlistHitDTO:
+      additionalProperties: false
+      properties:
+        detail:
+          type: string
+        list:
+          type: string
+        name:
+          type: string
+        score:
+          format: int64
+          type: integer
+      required:
+        - list
+        - name
+        - score
+      type: object
+info:
+  description: Brexit corporate spend platform API.
+  title: Brexit API
+  version: 0.1.0
+openapi: 3.1.0
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Liveness probe
+      tags:
+        - meta
+  /v1/accounting/accounts:
+    get:
+      operationId: listAccountingAccounts
+      parameters:
+        - description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+          explode: false
+          in: query
+          name: customer_id
+          schema:
+            description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListAccountsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List chart-of-accounts entries from the connected GL
+      tags:
+        - accounting
+  /v1/accounting/connections:
+    get:
+      operationId: listAccountingConnections
+      parameters:
+        - description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+          explode: false
+          in: query
+          name: customer_id
+          schema:
+            description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListConnectionsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List active accounting connections for a customer
+      tags:
+        - accounting
+  /v1/accounting/connections/{customer_id}/{vendor}/{realm_id}:
+    delete:
+      operationId: deleteAccountingConnection
+      parameters:
+        - in: path
+          name: customer_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: vendor
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: realm_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteConnectionOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Revoke a stored accounting connection
+      tags:
+        - accounting
+  /v1/accounting/ping:
+    post:
+      operationId: pingAccounting
+      parameters:
+        - description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+          explode: false
+          in: query
+          name: customer_id
+          schema:
+            description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PingConnectionOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Ping the active accounting connection for a customer
+      tags:
+        - accounting
+  /v1/accounting/qbo/oauth/callback:
+    get:
+      operationId: qboOAuthCallback
+      parameters:
+        - explode: false
+          in: query
+          name: code
+          required: true
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: realmId
+          required: true
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: state
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: customer_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OauthCallbackOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Exchange the Intuit auth code for tokens and persist the connection
+      tags:
+        - accounting
+  /v1/accounting/qbo/oauth/url:
+    post:
+      operationId: qboOAuthURL
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OauthURLInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OauthURLOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Build the Intuit OAuth consent URL for QuickBooks Online
+      tags:
+        - accounting
+  /v1/admin/customers:
+    get:
+      description: Operator-only. Paginated list of all customers with lifecycle stage, health score, entity/user/open-case counts. Powers the Sudo customer landing.
+      operationId: adminListCustomers
+      parameters:
+        - description: Optional lifecycle_stage filter (e.g. active, churned, trial)
+          explode: false
+          in: query
+          name: stage
+          schema:
+            description: Optional lifecycle_stage filter (e.g. active, churned, trial)
+            type: string
+        - description: Optional substring filter on legal_name or primary_domain
+          explode: false
+          in: query
+          name: q
+          schema:
+            description: Optional substring filter on legal_name or primary_domain
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 500
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCustomersListOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List customers (operator browse)
+      tags:
+        - admin
+  /v1/admin/customers/{id}:
+    get:
+      description: "Operator-only. Full profile for a single customer: entities, members, open cases, and key counts. One round-trip behind the Sudo profile page."
+      operationId: adminGetCustomer
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCustomerProfileOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Customer profile bridge
+      tags:
+        - admin
+  /v1/admin/customers/{id}/adapters:
+    get:
+      operationId: listCustomerAdapters
+      parameters:
+        - description: Customer ID.
+          in: path
+          name: id
+          required: true
+          schema:
+            description: Customer ID.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListAdapterConfigOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List per-customer adapter overrides
+      tags:
+        - admin
+  /v1/admin/customers/{id}/adapters/{capability}:
+    delete:
+      operationId: deleteCustomerAdapter
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: capability
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteAdapterConfigOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Clear a per-customer adapter override
+      tags:
+        - admin
+    put:
+      operationId: setCustomerAdapter
+      parameters:
+        - description: Customer ID.
+          in: path
+          name: id
+          required: true
+          schema:
+            description: Customer ID.
+            type: string
+        - description: Capability key (e.g. 'cards', 'banking').
+          in: path
+          name: capability
+          required: true
+          schema:
+            description: Capability key (e.g. 'cards', 'banking').
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetAdapterConfigInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdapterConfigOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Set a per-customer adapter override
+      tags:
+        - admin
+  /v1/admin/impersonate/{customer_id}:
+    post:
+      description: Operator-only. The returned token is owned by the operator but pinned to the named customer. Every request made with it is auditable through the customer's events.
+      operationId: startImpersonation
+      parameters:
+        - in: path
+          name: customer_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImpersonateStartInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImpersonateStartOutputBody"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Mint an operator token scoped to a customer (Sudo 'view as')
+      tags:
+        - admin
+  /v1/admin/impersonate/{token_id}:
+    delete:
+      operationId: stopImpersonation
+      parameters:
+        - in: path
+          name: token_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Revoke an impersonation token
+      tags:
+        - admin
+  /v1/admin/local/cards/{id}/simulate-auth:
+    post:
+      description: "Resolves the card's external token, POSTs a Lithic-shaped authorization payload to the webhooks process, and returns the decision. Exercises the full hot path: webhooks → auth_engine → ledger hold."
+      operationId: simulateCardAuth
+      parameters:
+        - description: Brexit card ID (crd_…) whose external token to send.
+          in: path
+          name: id
+          required: true
+          schema:
+            description: Brexit card ID (crd_…) whose external token to send.
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateAuthInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulateAuthOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Simulate a card authorization (local dev only)
+      tags:
+        - admin
+  /v1/admin/local/inject-event:
+    post:
+      description: Operator-only. Forwards `payload` to the named webhook route on the webhooks binary. Use this to drive demos that exercise the post-webhook code path without touching the vendor sandbox.
+      operationId: injectMockEvent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InjectEventInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InjectEventOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Inject a vendor-shaped event into the webhooks pipeline (operator-only)
+      tags:
+        - admin
+  /v1/admin/queues/summary:
+    get:
+      description: Operator-only. Returns the count of items waiting in each operator queue.
+      operationId: adminQueuesSummary
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminQueueSummaryOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Operator queue depths
+      tags:
+        - admin
+  /v1/admin/search:
+    get:
+      description: Operator-only. Returns a flat hit list across customers, entities, users, cards (last4 exact match), cases, and contacts. Powers Sudo's ⌘K palette.
+      operationId: adminSearch
+      parameters:
+        - description: Substring to look up across customers, entities, users, contacts, cards (last4), and cases.
+          explode: false
+          in: query
+          name: q
+          schema:
+            description: Substring to look up across customers, entities, users, contacts, cards (last4), and cases.
+            minLength: 2
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 100
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSearchOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Cross-entity operator search
+      tags:
+        - admin
+  /v1/audit/events:
+    get:
+      operationId: listAuditEvents
+      parameters:
+        - explode: false
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: legal_entity_id
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: subject_type
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: subject_id
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: actor_type
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: event_type
+          schema:
+            type: string
+        - description: RFC 3339 timestamp
+          explode: false
+          in: query
+          name: since
+          schema:
+            description: RFC 3339 timestamp
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 500
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListAuditEventsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Query the audit timeline
+      tags:
+        - audit
+  /v1/auth/sso/exchange:
+    post:
+      description: Trades the OAuth `code` for a session, finds or creates the matching user (or operator for the sudo surface), then mints a Brexit API token. The plaintext token is returned exactly once.
+      operationId: ssoExchange
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SsoExchangeInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SsoExchangeOutputBody"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Exchange an SSO code for a Brexit bearer token
+      tags:
+        - auth
+  /v1/auth/sso/start:
+    post:
+      description: Returns the IdP authorization URL the browser should redirect to.
+      operationId: ssoStart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SsoStartInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SsoStartOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Begin an SSO authorization flow
+      tags:
+        - auth
+  /v1/bank-linking/exchange:
+    post:
+      operationId: exchangePublicToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExchangePublicTokenInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExchangePublicTokenOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Exchange a public token for one or more linked accounts
+      tags:
+        - bank-linking
+  /v1/bank-linking/link-token:
+    post:
+      operationId: createBankLinkToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLinkTokenInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateLinkTokenOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Create a short-lived link token for the vendor UI
+      tags:
+        - bank-linking
+  /v1/bank-linking/links:
+    get:
+      operationId: listBankLinks
+      parameters:
+        - description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+          explode: false
+          in: query
+          name: customer_id
+          schema:
+            description: Optional when X-Brexit-Customer header is set or principal has a single customer.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListLinksOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List linked accounts for a customer
+      tags:
+        - bank-linking
+  /v1/bank-linking/links/{id}:
+    delete:
+      operationId: unlinkBankAccount
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnlinkOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Unlink a bank account
+      tags:
+        - bank-linking
+    get:
+      operationId: getBankLink
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get a single linked account
+      tags:
+        - bank-linking
+  /v1/bank-linking/links/{id}/refresh:
+    post:
+      operationId: refreshBankLink
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Refresh balance for a linked account
+      tags:
+        - bank-linking
+  /v1/banking/accounts:
+    get:
+      operationId: listBankAccounts
+      parameters:
+        - description: Optional when X-Brexit-Entity header is set or the principal has exactly one entity.
+          explode: false
+          in: query
+          name: legal_entity_id
+          schema:
+            description: Optional when X-Brexit-Entity header is set or the principal has exactly one entity.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListBankAccountsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List bank accounts for a legal entity
+      tags:
+        - banking
+    post:
+      operationId: openBankAccount
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OpenAccountInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BankAccountOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Open a Brexit business bank account
+      tags:
+        - banking
+  /v1/banking/accounts/{id}:
+    get:
+      operationId: getBankAccount
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BankAccountOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Fetch a bank account
+      tags:
+        - banking
+  /v1/banking/transfers:
+    get:
+      operationId: listTransfers
+      parameters:
+        - explode: false
+          in: query
+          name: account_id
+          required: true
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 500
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListTransfersOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List transfers for an account
+      tags:
+        - banking
+    post:
+      operationId: initiateTransfer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InitiateTransferInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Initiate an ACH or wire transfer
+      tags:
+        - banking
+  /v1/banking/transfers/{id}:
+    get:
+      operationId: getTransfer
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Fetch a transfer
+      tags:
+        - banking
+  /v1/cards:
+    get:
+      operationId: listCards
+      parameters:
+        - description: Optional when X-Brexit-Entity header is set or the principal has exactly one entity.
+          explode: false
+          in: query
+          name: legal_entity_id
+          schema:
+            description: Optional when X-Brexit-Entity header is set or the principal has exactly one entity.
+            type: string
+        - explode: false
+          in: query
+          name: status
+          schema:
+            enum:
+              - active
+              - frozen
+              - terminated
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCardsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List cards for a legal entity
+      tags:
+        - cards
+    post:
+      operationId: createCard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCardInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Issue a card
+      tags:
+        - cards
+  /v1/cards/{id}:
+    get:
+      operationId: getCard
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Fetch a card
+      tags:
+        - cards
+    patch:
+      operationId: updateCard
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCardInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Update a card
+      tags:
+        - cards
+  /v1/cards/{id}/decisions:
+    get:
+      description: Returns approvals and declines on this card, newest first. Available to anyone who can see the card.
+      operationId: listCardDecisions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: decision
+          schema:
+            enum:
+              - ""
+              - approve
+              - decline
+            type: string
+        - description: RFC 3339 timestamp.
+          explode: false
+          in: query
+          name: since
+          schema:
+            description: RFC 3339 timestamp.
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 500
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCardDecisionsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List authorization decisions for a card
+      tags:
+        - cards
+  /v1/cards/{id}/terminate:
+    post:
+      operationId: terminateCard
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TerminateCardInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Permanently terminate a card
+      tags:
+        - cards
+  /v1/dashboard:
+    get:
+      description: One call that returns per-entity balances + card counts, pending approvals, unread notifications, open cases, and the 10 most recent expenses/bills/transactions. Eliminates the dashboard waterfall.
+      operationId: getDashboard
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Aggregate customer dashboard
+      tags:
+        - meta
+  /v1/enrichment/invoices:
+    post:
+      operationId: parseInvoice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParseInvoiceInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvoiceResultOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: OCR an invoice to structured data
+      tags:
+        - enrichment
+  /v1/enrichment/receipts:
+    post:
+      operationId: parseReceipt
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParseReceiptInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReceiptResultOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: OCR a receipt to structured data
+      tags:
+        - enrichment
+  /v1/fraud/decisions:
+    get:
+      description: Powers Sudo's /ops/fraud queue and per-card transaction history. Newest-first.
+      operationId: listAuthDecisions
+      parameters:
+        - explode: false
+          in: query
+          name: decision
+          schema:
+            enum:
+              - ""
+              - approve
+              - decline
+            type: string
+        - explode: false
+          in: query
+          name: min_score
+          schema:
+            format: int64
+            maximum: 100
+            minimum: 0
+            type: integer
+        - explode: false
+          in: query
+          name: customer_id
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: card_id
+          schema:
+            type: string
+        - description: Only declines without a review_state.
+          explode: false
+          in: query
+          name: untriaged
+          schema:
+            description: Only declines without a review_state.
+            type: boolean
+        - description: RFC 3339 timestamp.
+          explode: false
+          in: query
+          name: since
+          schema:
+            description: RFC 3339 timestamp.
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 500
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListAuthDecisionsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List authorization decisions (operator-only)
+      tags:
+        - fraud
+  /v1/fraud/decisions/{id}:
+    get:
+      operationId: getAuthDecision
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthDecisionOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get a single authorization decision
+      tags:
+        - fraud
+  /v1/fraud/decisions/{id}/review:
+    post:
+      description: Marks a decision as confirmed_fraud / false_positive / dismissed. Recorded in audit_events.
+      operationId: reviewAuthDecision
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewAuthDecisionInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthDecisionOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Operator triage of a decision
+      tags:
+        - fraud
+  /v1/hris/employees:
+    get:
+      operationId: listEmployees
+      parameters:
+        - description: Optional when token is customer-scoped or principal has a single membership.
+          explode: false
+          in: query
+          name: customer_id
+          schema:
+            description: Optional when token is customer-scoped or principal has a single membership.
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListEmployeesOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List employees from the connected HRIS
+      tags:
+        - hris
+  /v1/hris/employees/{external_id}:
+    get:
+      operationId: getEmployee
+      parameters:
+        - description: Optional when token is customer-scoped or principal has a single membership.
+          explode: false
+          in: query
+          name: customer_id
+          schema:
+            description: Optional when token is customer-scoped or principal has a single membership.
+            type: string
+        - in: path
+          name: external_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeeOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get a single employee
+      tags:
+        - hris
+  /v1/hris/sync:
+    post:
+      operationId: syncHRIS
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SyncHRISInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncHRISOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Run a one-shot HRIS sync for a customer
+      tags:
+        - hris
+  /v1/identity/kyc:
+    post:
+      operationId: startKYC
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartKYCInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KycOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Start a KYC inquiry against an individual
+      tags:
+        - identity
+  /v1/identity/kyc/{id}:
+    get:
+      operationId: getKYCInquiry
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KycOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get a KYC inquiry
+      tags:
+        - identity
+  /v1/identity/screen:
+    post:
+      operationId: screenWatchlist
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScreenInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScreenOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Screen a name against sanctions / PEP / adverse-media lists
+      tags:
+        - identity
+  /v1/me:
+    get:
+      description: Resolves the bearer token to its Brexit principal. Useful for verifying that a freshly issued token is wired up correctly and to discover the customer + entity scopes a user can act on.
+      operationId: getMe
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Return the authenticated principal
+      tags:
+        - meta
+  /v1/me/summary:
+    get:
+      description: Cheap aggregate to drive the bell + sidebar badges without N polling calls.
+      operationId: getMySummary
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeSummaryOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Counts for header badges (approvals, notifications, cases, ...)
+      tags:
+        - meta
+  /v1/me/tokens:
+    get:
+      operationId: listMyTokens
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListTokensOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List the caller's active API tokens
+      tags:
+        - meta
+    post:
+      description: The plaintext token is returned exactly once. Store it immediately - it cannot be recovered.
+      operationId: createMyToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTokenInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateTokenOutputBody"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Mint a new API token for the caller
+      tags:
+        - meta
+  /v1/me/tokens/{id}:
+    delete:
+      operationId: revokeMyToken
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Revoke one of the caller's API tokens
+      tags:
+        - meta
+  /v1/members:
+    get:
+      description: Returns every membership at the caller's customer with role and status. Used by the customer-facing Team page.
+      operationId: listMembers
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListMembersOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List members of the current customer
+      tags:
+        - members
+  /v1/members/invite:
+    post:
+      description: Prototype stub. Logs an audit_events row and returns queued; in production this would mint a WorkOS invite, send the welcome email via Resend, and create a pending membership.
+      operationId: inviteMember
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InviteMemberInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InviteMemberOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Invite a new member (stub)
+      tags:
+        - members
+  /v1/merchants:
+    post:
+      description: Persists a new row in the canonical merchant database. Operators add rows via Sudo /ops/enrichment when low-confidence matches arrive.
+      operationId: createMerchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMerchantRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateMerchantResponse"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Create a canonical merchant (operator-only)
+      tags:
+        - merchants
+  /v1/merchants/lookup:
+    post:
+      description: Returns the best match from the in-house merchant database, or 404 when nothing crosses the confidence floor.
+      operationId: lookupMerchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LookupMerchantRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LookupMerchantResponse"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Resolve a raw descriptor to a canonical merchant
+      tags:
+        - merchants
+  /v1/merchants/{id}:
+    get:
+      operationId: getMerchant
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetMerchantResponse"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get a canonical merchant by id
+      tags:
+        - merchants
+  /v1/merchants/{id}/aliases:
+    post:
+      operationId: addMerchantAlias
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddMerchantAliasRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddMerchantAliasResponse"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Teach the enricher a new alias (operator-only)
+      tags:
+        - merchants
+  /v1/notifications:
+    get:
+      description: Returns up to `limit` notifications (newest first) plus the current unread count.
+      operationId: listMyNotifications
+      parameters:
+        - explode: false
+          in: query
+          name: unread_only
+          schema:
+            type: boolean
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListNotificationsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List the caller's in-product notifications
+      tags:
+        - notifications
+  /v1/notifications/email:
+    post:
+      operationId: sendEmail
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendEmailInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmailReceiptOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Send a transactional email
+      tags:
+        - notifications
+  /v1/notifications/read-all:
+    post:
+      operationId: markAllNotificationsRead
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarkAllNotificationsReadOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Mark every unread notification read
+      tags:
+        - notifications
+  /v1/notifications/sms:
+    post:
+      operationId: sendSMS
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendSMSInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SmsReceiptOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Send a transactional SMS
+      tags:
+        - notifications
+  /v1/notifications/{id}/read:
+    post:
+      operationId: markNotificationRead
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Mark a single notification read
+      tags:
+        - notifications
+  /v1/object-store/presign/get:
+    post:
+      operationId: presignGet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PresignGetInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PresignedURLOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Pre-sign a download URL the client can GET directly from
+      tags:
+        - object_store
+  /v1/object-store/presign/put:
+    post:
+      operationId: presignPut
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PresignPutInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PresignedURLOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Pre-sign an upload URL the client can PUT directly to
+      tags:
+        - object_store
+  /v1/operators:
+    get:
+      operationId: listOperators
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListOperatorsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: List operators
+      tags:
+        - operators
+    post:
+      operationId: createOperator
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOperatorInputBody"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperatorOutputBody"
+          description: Created
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Provision a new operator
+      tags:
+        - operators
+  /v1/operators/{id}:
+    get:
+      operationId: getOperator
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperatorOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get operator
+      tags:
+        - operators
+    patch:
+      operationId: updateOperator
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOperatorInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperatorOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Update operator name/roles/active
+      tags:
+        - operators
+  /v1/transactions:
+    get:
+      description: Returns ledger transactions, expenses and bills unioned together, newest first. Filterable by legal_entity_id, kind (transaction|expense|bill), and date range.
+      operationId: listTransactions
+      parameters:
+        - explode: false
+          in: query
+          name: legal_entity_id
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: kind
+          schema:
+            enum:
+              - ""
+              - transaction
+              - auth
+              - expense
+              - bill
+            type: string
+        - description: RFC 3339 timestamp
+          explode: false
+          in: query
+          name: since
+          schema:
+            description: RFC 3339 timestamp
+            type: string
+        - description: RFC 3339 timestamp
+          explode: false
+          in: query
+          name: until
+          schema:
+            description: RFC 3339 timestamp
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 500
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListTransactionsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Unified transaction history across cards, transfers, expenses and bills
+      tags:
+        - transactions
+servers:
+  - description: Current host
+    url: /

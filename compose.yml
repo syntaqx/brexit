@@ -1,0 +1,44 @@
+name: brexit
+
+services:
+  postgres:
+    # Pinned to 17 to match what Fly Postgres ships (`brexit-pg`).
+    # Keeps local schema/extension surface identical to production so
+    # migrations can't pass locally and fail on deploy.
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: brexit
+      POSTGRES_PASSWORD: brexit
+      POSTGRES_DB: brexit
+      # Local dev only: any password works for any user inside the
+      # cluster. Keeps the binary from failing when something on the
+      # host (e.g. PGUSER=$USER) leaks into the libpq lookup chain.
+      # NEVER set this on a real cluster.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 17+ stores per-major-version data under /var/lib/postgresql/<ver>;
+      # mount the parent directory so pg_upgrade --link can stage new versions
+      # without crossing a mount boundary.
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brexit -d brexit"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # NATS JetStream was removed on 2026-05-19. Brexit leans on
+  # Postgres+River for durable jobs/timers and writes audit + event
+  # rows directly to Postgres for the fan-out plane. Add a `nats`
+  # service back here when an event consumer that needs a real
+  # streaming bus actually lands.
+  #
+  # Temporal services (auto-setup + ui) were also removed along with
+  # cmd/temporal-worker. The Temporal adapter is a documented stub at
+  # internal/adapters/workflows/temporal/doc.go. Restore the temporal
+  # and temporal-ui services here when/if that adapter ships.
+
+volumes:
+  postgres_data:
