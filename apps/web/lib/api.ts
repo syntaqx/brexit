@@ -1,9 +1,12 @@
 // Tiny API client used by the demo flow. The full TypeScript SDK is
 // generated separately via `go generate ./...`; this file only covers
 // what the playground + dashboard need before that's wired in.
-
+//
+// Defaults to the hosted API so production builds work without any
+// extra config. Local dev overrides via NEXT_PUBLIC_API_URL in
+// apps/web/.env (see .env.example).
 export const API_BASE: string =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+  process.env.NEXT_PUBLIC_API_URL ?? "https://api.brexit.dev";
 
 export type Surface = "customers" | "sudo";
 

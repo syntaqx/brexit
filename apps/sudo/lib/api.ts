@@ -4,9 +4,12 @@
 // in production (sudo.brexit.dev vs app.brexit.dev) so cookies are
 // already isolated; this just keeps the local dev story (both on
 // localhost) safe too.
-
+//
+// Defaults to the hosted API so production builds work without any
+// extra config. Local dev overrides via NEXT_PUBLIC_API_URL in
+// apps/sudo/.env (see .env.example).
 export const API_BASE: string =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+  process.env.NEXT_PUBLIC_API_URL ?? "https://api.brexit.dev";
 
 export interface SsoExchangeResult {
   token: { id: string; plaintext: string; label?: string };

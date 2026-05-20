@@ -22,7 +22,7 @@ can be swapped per-customer at runtime. Two Next.js front-ends:
 It is **not** a fintech product. No real money, no sponsor bank, no
 regulated activity. The path to becoming one is laid out on the
 marketing page under
-[Going live for real](https://app.brexit.dev/#go-live).
+[Going live for real](https://brexit.dev/#go-live).
 
 ## Where to look
 

@@ -23,7 +23,7 @@ platform should be built, with a playground anyone can poke at.
 > scaffolded against the actual vendor SDKs but are neither tested nor
 > intended to be enabled from this repo. Architecturally they slot in
 > the moment a sponsor-bank-blessed environment exists. See the
-> [go-live section of the marketing page](https://app.brexit.dev/#go-live)
+> [go-live section of the marketing page](https://brexit.dev/#go-live)
 > for the realistic path.
 
 If you're here to read code, the things worth your time:
@@ -259,7 +259,7 @@ What this is:
 
 What this isn't, and what would be required to make it real, is laid
 out on the marketing page under
-[Going live for real](https://app.brexit.dev/#go-live). Short version:
+[Going live for real](https://brexit.dev/#go-live). Short version:
 a real fintech is years of regulatory, capital, and compliance work on
 top of the engineering. Brexit doesn't have any of that and isn't
 pursuing it. The engineering, however, is built like it might.
