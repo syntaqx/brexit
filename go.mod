@@ -10,7 +10,7 @@ require (
 	github.com/jackc/pgx/v5 v5.9.2
 	github.com/riverqueue/river v0.37.1
 	github.com/riverqueue/river/riverdriver/riverpgxv5 v0.37.1
-	github.com/riverqueue/river/rivertype v0.37.1
+	github.com/riverqueue/river/rivertype v0.38.0
 	github.com/sqlc-dev/sqlc v1.31.1
 	golang.org/x/sync v0.20.0
 	pgregory.net/rapid v1.3.0
