@@ -25,9 +25,8 @@ platform should be built, with a playground anyone can poke at.
 > production adapters are scaffolded against the actual vendor SDKs
 > but are neither tested nor intended to be enabled from this repo.
 > Architecturally they slot in the moment a sponsor-bank-blessed
-> environment exists. See the
-> [go-live section of the marketing page](https://brexit.dev/#go-live)
-> for the realistic path.
+> environment exists. The marketing copy in `apps/web` lays out the
+> realistic path to going live for real.
 
 If you're here to read code, the things worth your time:
 
@@ -39,9 +38,8 @@ If you're here to read code, the things worth your time:
   platform would have that this prototype doesn't.
 - [docs/capability-states.md](./docs/capability-states.md) is the
   LIVE / WIRED / STUB matrix per capability.
-- The live playground is at [app.brexit.dev](https://app.brexit.dev).
-  Demo credentials live at
-  [brexit.dev/playground](https://brexit.dev/playground).
+- Everything runs locally; see [Running it locally](#running-it-locally)
+  (`make dev` / `make seed` / `make run`). There is no public deployment.
 
 ## What's worth looking at
 
@@ -241,13 +239,13 @@ To seed (or reset and re-seed) the production database:
 make fly-seed           # idempotent; safe to re-run anytime
 ```
 
-The seed prints a credentials block on success. The demo accounts
-referenced from [brexit.dev/playground](https://brexit.dev/playground).
+The seed prints a credentials block on success.
 
-The front-ends deploy to Vercel as two projects: `apps/web/` with both
-`brexit.dev` and `app.brexit.dev` attached (one project, host-aware
-routing via `proxy.ts`), and `apps/sudo/` at `sudo.brexit.dev` gated
-by Cloudflare Access in production.
+The deployment topology the repo is wired for: the front-ends would
+deploy to Vercel as two projects: `apps/web/` with both `brexit.dev`
+and `app.brexit.dev` attached (one project, host-aware routing via
+`proxy.ts`), and `apps/sudo/` at `sudo.brexit.dev` gated by Cloudflare
+Access. There is no public deployment running today.
 
 ## What this is, what it isn't
 

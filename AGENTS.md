@@ -16,13 +16,14 @@ A portfolio-grade Brex clone. Cards + banking + bill pay + expenses +
 rewards + an in-house ledger and authorization engine, sitting behind
 a capability-port architecture so every vendor lives in one place and
 can be swapped per-customer at runtime. Two Next.js front-ends:
-`apps/web` (customer) and `apps/sudo` (operator). Hosted at
-`brexit.dev` (marketing + product) and `sudo.brexit.dev` (operator).
+`apps/web` (customer) and `apps/sudo` (operator). The deployment
+topology targets `brexit.dev` (marketing + product) and
+`sudo.brexit.dev` (operator), but there is no public deployment running
+today — it runs locally.
 
 It is **not** a fintech product. No real money, no sponsor bank, no
-regulated activity. The path to becoming one is laid out on the
-marketing page under
-[Going live for real](https://brexit.dev/#go-live).
+regulated activity. The path to becoming one is laid out in the
+marketing copy under "Going live for real" (`apps/web`).
 
 ## Where to look
 

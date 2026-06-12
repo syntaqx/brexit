@@ -1,9 +1,8 @@
 # Contributing
 
 Brexit is a personal portfolio project. It is published publicly so the
-architecture can be read on its own merits and the playground at
-[app.brexit.dev](https://app.brexit.dev) can be poked at by anyone, but
-it is not soliciting external contributions or feature requests.
+architecture can be read on its own merits and run locally by anyone,
+but it is not soliciting external contributions or feature requests.
 
 If you're reading the code:
 
